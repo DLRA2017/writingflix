@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)https://espelhamento-texto.firebaseapp.com/ -->
+<html data-qb-installed="true"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Espelhamento de Texto</title>
+  <link rel="stylesheet" href="./Espelhamento de Texto_files/style.css">
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "espelhamento-texto.firebaseapp.com",
+      databaseURL: "https://espelhamento-texto-default-rtdb.firebaseio.com",
+      projectId: "espelhamento-texto",
+      storageBucket: "espelhamento-texto.appspot.com",
+      messagingSenderId: "445576070430",
+      appId: "1:445576070430:web:19db5d68171f28d666350f"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Função para enviar texto para o Firebase
+    function enviarTexto() {
+      const texto = document.getElementById("texto").value;
+      set(ref(db, "mensagem"), {
+        conteudo: texto
+      });
+    }
+
+    window.enviarTexto = enviarTexto;
+  </script>
+<style type="text/css">
+  @font-face {
+    font-family: Lato;
+    src: url("chrome-extension://mnakbpdnkedaegeiaoakkjafhoidklnf/fonts/Lato/Lato-Regular.ttf");
+  }
+  @font-face {
+    font-family: Raleway;
+    src: url("chrome-extension://mnakbpdnkedaegeiaoakkjafhoidklnf/fonts/Raleway/Raleway-Regular.ttf");
+  }
+    @font-face {
+    font-family: 'Bai Jamjuree';
+    src: url("chrome-extension://mnakbpdnkedaegeiaoakkjafhoidklnf/fonts/BaiJamjuree/BaiJamjuree-Regular.ttf");
+  }
+  </style><link href="chrome-extension://mnakbpdnkedaegeiaoakkjafhoidklnf/css/cropper.min.css" rel="stylesheet" type="text/css"><style type="text/css">
+#vsk-screengrab-container {
+    position: fixed;
+    z-index: 9999999;
+    cursor: crosshair;
+    background-color: transparent;
+    top: 0;
+    left: 0;
+  }
+
+  #vsk-screengrab-container img {
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+
+  .vsk-sg-btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .vsk-sg-btn-container-top {
+    position: absolute;
+    top: -37px;
+    width:100%;
+  }
+
+  #vsk-sg-buttons {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+  }
+
+  .vsk-sg-btn-container button {
+    border: 0;
+    width: 35px;
+    height: 35px;
+    position: relative;
+    background: lightgrey;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+    outline: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .vsk-sg-btn-container button:hover, .vsk-sg-btn-container button:focus {
+    background: darkgrey;
+  }
+</style></head>
+<body data-new-gr-c-s-check-loaded="14.1284.0" data-gr-ext-installed="" class="sk-check-for-highlights">
+  <h1 class="sk-check-for-highlights">Digite aqui e veja na TV!</h1>
+  <textarea id="texto" rows="10" cols="50" placeholder="Digite algo..." class="sk-check-for-highlights"></textarea>
+  <br class="sk-check-for-highlights">
+  <button onclick="enviarTexto()" class="sk-check-for-highlights">ENVIAR</button>
+
+
+
+
+</body><div id="vortimo-sk-ui-root"><template shadowrootmode="open"><link href="chrome-extension://mnakbpdnkedaegeiaoakkjafhoidklnf/css/blueprint.css" rel="stylesheet" type="text/css"><style type="text/css">
+    .vsk-submenu-popover ul.bp3-menu {
+      min-width: auto;
+    }
+    .vsk-submenu-popover ul.bp3-menu > div {
+      line-height: 0;
+    }
+    .vsk-submenu-popover span.bp3-icon-chevron-right {
+      position: absolute;
+      right: 0;
+    }
+
+    .vsk-flex-grow {
+      flex-grow: 0 !important;
+      padding: 0 !important;
+    }
+    
+    .vsk-full-width {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    
+    .vsk-full-width > span {
+       width: 100%;
+    }
+    
+    .sk-do-pulse {
+      -webkit-animation: pulse-red 2.8s both infinite;
+      animation: pulse-red 2.8s both infinite;
+    }
+    
+    .vsk-toaster {
+      position: fixed !important;
+      z-index: 2147480000;
+    }
+    
+    .bp3-toast.vsk-toaster {
+      background-color: #f0f7f7;
+      color: black;
+      font-family: 'Bai Jamjuree', sans-serif !important;
+      right: 0px;
+    }
+    
+    .bp3-toast-message {
+      padding: 5px !important;
+    }
+    
+    .bp3-toast[class*="bp3-intent-"] .bp3-button > span > svg {
+      color: #eb9a25 !important;
+    }
+    
+    
+    @keyframes pulse-red {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.7);
+      }
+      
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(255, 82, 82, 0);
+      }
+      
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 82, 82, 0);
+      }
+    }
+
+    
+    .sk-de-wobble {
+      -webkit-animation: de-wobble 2.8s both infinite;
+      animation: de-wobble 2.8s both infinite;
+    }
+    @keyframes de-wobble {
+    0% {
+        -webkit-transform: translateX(0%);
+        transform: translateX(0%);
+        -webkit-transform-origin: 50%50%;
+        transform-origin: 50%50%;
+    }
+    7.5% {
+        -webkit-transform: translateX(-30px)rotate(-6deg);
+        transform: translateX(-30px)rotate(-6deg);
+    }
+    15% {
+        -webkit-transform: translateX(15px)rotate(6deg);
+        transform: translateX(15px)rotate(6deg);
+    }
+    22.5% {
+        -webkit-transform: translateX(-15px)rotate(-3.6deg);
+        transform: translateX(-15px)rotate(-3.6deg);
+    }
+    30% {
+        -webkit-transform: translateX(9px)rotate(2.4deg);
+        transform: translateX(9px)rotate(2.4deg);
+    }
+    37.5% {
+        -webkit-transform: translateX(-6px)rotate(-1.2deg);
+        transform: translateX(-6px)rotate(-1.2deg);
+    }
+    100% {
+        -webkit-transform: translateX(-6px)rotate(0deg);
+        transform: translateX(-6px)rotate(0deg);
+    }
+}
+
+    </style><div id="vortimo-sk-react-root"><div class="sc-jlZhew bVYBPh"><div id="sk-control" class="sc-jXbUNg kwGRGn" style="margin-top: 130px; margin-left: 3660px;"><div style="position: absolute; top: -32px; justify-content: center;"></div><div class="sc-dhKdcB eDtgIK"><div class="sc-iGgWBj iAYuai" style="width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px solid white;"><div><button type="button" class="bp3-button bp3-minimal bp3-small bp3-disabled"><span class="bp3-icon" style="background-image: url(&quot;chrome-extension://mnakbpdnkedaegeiaoakkjafhoidklnf/img/icon-128.png&quot;); background-size: contain; width: 20px; height: 20px;"></span></button><div style="position: relative;"></div></div><div></div></div></div></div></div></div><style data-styled="active" data-styled-version="5.3.11"></style></template></div><grammarly-desktop-integration data-grammarly-shadow-root="true"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;limited&quot;,&quot;isActive&quot;:false,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>
